@@ -20,6 +20,7 @@ use Kooditorm\Hyperf\Auth\Exceptions\AuthenticationException;
 use Psr\Http\Message\MessageInterface;
 use Psr\Http\Message\ResponseInterface;
 use Throwable;
+use function Hyperf\Config\config;
 
 #[RegisterHandler(server: 'http')]
 class AuthenticationExceptionHandler extends ExceptionHandler
@@ -40,6 +41,6 @@ class AuthenticationExceptionHandler extends ExceptionHandler
 
     public function isValid(Throwable $throwable): bool
     {
-        return true;
+        return config('auth.exception_handler.enable');
     }
 }
